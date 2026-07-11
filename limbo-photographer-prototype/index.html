@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лимб: фотограф - прототип</title>
+    <link rel="stylesheet" href="./styles.css?v=qol-1" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Лимб: фотограф</h1>
+            <p id="sceneSubtitle"></p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="resetBtn" class="ghost-button" type="button">Сброс</button>
+          <button id="openCollageBtn" class="primary-button" type="button">Коллаж</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-shell" aria-label="Игровая сцена">
+          <nav id="sceneTabs" class="scene-tabs" aria-label="Сцены"></nav>
+
+          <div id="stage" class="stage" aria-label="Сцена">
+            <div id="sceneBackground" class="scene-background"></div>
+            <div id="objectLayer" class="object-layer"></div>
+            <div id="cameraFrame" class="camera-frame" aria-label="Кадр фотоаппарата">
+              <div class="camera-grip">Кадр</div>
+              <span class="frame-corner top-left"></span>
+              <span class="frame-corner top-right"></span>
+              <span class="frame-corner bottom-left"></span>
+              <span class="frame-corner bottom-right"></span>
+            </div>
+
+            <div class="camera-controls">
+              <button id="shutterBtn" class="shutter-button" type="button">Сделать фото</button>
+              <div id="lastCapture" class="capture-status"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidepanel" aria-label="Собранные материалы">
+          <section class="panel-block">
+            <button class="panel-heading panel-toggle" type="button" aria-expanded="true" aria-controls="photoList">
+              <h2>Фотографии</h2>
+              <span class="panel-heading-meta">
+                <span id="photoCount" class="count-pill">0</span>
+                <span class="collapse-icon" aria-hidden="true">v</span>
+              </span>
+            </button>
+            <div id="photoList" class="photo-list"></div>
+          </section>
+
+          <section class="panel-block">
+            <button class="panel-heading panel-toggle" type="button" aria-expanded="true" aria-controls="textPool">
+              <h2>Текстовые фрагменты</h2>
+              <span class="panel-heading-meta">
+                <span id="textCount" class="count-pill">0</span>
+                <span class="collapse-icon" aria-hidden="true">v</span>
+              </span>
+            </button>
+            <div id="textPool" class="text-pool"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+      <section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+          <button id="closeModalBtn" class="icon-button" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </section>
+    </div>
+
+    <aside id="collagePanel" class="collage-panel hidden" aria-hidden="true" aria-label="Коллаж">
+      <div class="collage-header">
+        <div>
+          <h2>Коллаж</h2>
+          <p>История ухода</p>
+        </div>
+        <button id="closeCollageBtn" class="icon-button" type="button" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="collage-template">
+        <p>Я помню, как</p>
+        <div class="collage-slot text-slot" data-slot="memory" data-type="text"></div>
+        <p>и поэтому держался за</p>
+        <div class="collage-slot text-slot" data-slot="reason" data-type="text"></div>
+        <p>Последнее доказательство осталось в кадре:</p>
+        <div class="collage-slot photo-slot" data-slot="proof" data-type="photo"></div>
+      </div>
+
+      <div class="collage-actions">
+        <button id="clearCollageBtn" class="ghost-button" type="button">Очистить</button>
+        <button id="resolveEndingBtn" class="primary-button" type="button">Собрать историю</button>
+      </div>
+      <div id="endingResult" class="ending-result"></div>
+    </aside>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="./content.js?v=qol-1"></script>
+    <script src="./app.js?v=qol-1"></script>
+  </body>
+</html>
