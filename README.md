@@ -29,10 +29,10 @@
   - `игровая зависимость`
   - `депрессия`
 - Подробная история раскрывается только после сборки коллажа.
-- Инвентарь разделен на сворачиваемые группы:
-  - `Фотографии`
-  - `Фото для коллажа`
+- Инвентарь разделен на сворачиваемые группы в порядке:
   - `Текстовые фрагменты`
+  - `Фото для коллажа`
+  - `Фотографии`
 - Коллаж можно собирать drag-and-drop или быстрыми кнопками в карточках инвентаря.
 
 ## Правила открытия сцен и фрагментов
@@ -61,20 +61,22 @@
 
 ## Структура
 
-- `index.html` - разметка приложения.
-- `styles.css` - UI, сцены, CSS-спрайты, комикс-баблы, адаптив.
-- `content.js` - контентные конфиги: сцены, предметы, тексты, правила фото, концовки.
-- `app.js` - игровая логика: перетаскивание, фото, инвентарь, коллаж, проверка концовок.
-- `assets/` - сгенерированные иллюстрации сцен с людьми.
-- `server.js` - маленький локальный Node HTTP server с `Cache-Control: no-store`.
+- `limbo-photographer-prototype/index.html` - разметка приложения.
+- `limbo-photographer-prototype/styles.css` - UI, сцены, CSS-спрайты, комикс-баблы, адаптив.
+- `limbo-photographer-prototype/content.js` - контентные конфиги: сцены, предметы, тексты, правила фото, концовки.
+- `limbo-photographer-prototype/app.js` - игровая логика: перетаскивание, фото, инвентарь, коллаж, проверка концовок.
+- `limbo-photographer-prototype/assets/` - сгенерированные иллюстрации сцен с людьми.
+- `limbo-photographer-prototype/server.js` - маленький локальный Node HTTP server с `Cache-Control: no-store`.
+- `.github/workflows/pages.yml` - деплой прототипа на GitHub Pages.
 
-Тексты реплик в сцене диалога редактируются в `content.js` в `scenes.car_dialogue.comicBubbles`.
+Тексты реплик в сцене диалога редактируются в `limbo-photographer-prototype/content.js` в `scenes.car_dialogue.comicBubbles`.
 
 ## Запуск
 
-Откройте `index.html` напрямую в браузере или запустите локальный сервер:
+Откройте `limbo-photographer-prototype/index.html` напрямую в браузере или запустите локальный сервер:
 
 ```powershell
+cd .\limbo-photographer-prototype
 node .\server.js
 ```
 
