@@ -28,6 +28,7 @@
 
           <div id="stage" class="stage" aria-label="Сцена">
             <div id="sceneBackground" class="scene-background"></div>
+            <div id="comicLayer" class="comic-layer"></div>
             <div id="objectLayer" class="object-layer"></div>
             <div id="cameraFrame" class="camera-frame" aria-label="Кадр фотоаппарата">
               <div class="camera-grip">Кадр</div>
@@ -54,6 +55,17 @@
               </span>
             </button>
             <div id="photoList" class="photo-list"></div>
+          </section>
+
+          <section class="panel-block">
+            <button class="panel-heading panel-toggle" type="button" aria-expanded="true" aria-controls="collagePhotoList">
+              <h2>Фото для коллажа</h2>
+              <span class="panel-heading-meta">
+                <span id="collagePhotoCount" class="count-pill">0</span>
+                <span class="collapse-icon" aria-hidden="true">v</span>
+              </span>
+            </button>
+            <div id="collagePhotoList" class="photo-list collage-photo-list"></div>
           </section>
 
           <section class="panel-block">
@@ -90,11 +102,11 @@
       </div>
 
       <div class="collage-template">
-        <p>Я помню, как</p>
-        <div class="collage-slot text-slot" data-slot="memory" data-type="text"></div>
-        <p>и поэтому держался за</p>
-        <div class="collage-slot text-slot" data-slot="reason" data-type="text"></div>
-        <p>Последнее доказательство осталось в кадре:</p>
+        <p>Муж скрывает от жены</p>
+        <div class="collage-slot text-slot" data-slot="secret" data-type="text"></div>
+        <p>которая возникла из-за</p>
+        <div class="collage-slot text-slot" data-slot="cause" data-type="text"></div>
+        <p>Фото-доказательство:</p>
         <div class="collage-slot photo-slot" data-slot="proof" data-type="photo"></div>
       </div>
 

@@ -17,7 +17,7 @@ const state = {
   photos: [],
   triggeredPhotoRules: new Set(),
   frame: { x: 300, y: 214, w: 360, h: 210 },
-  collage: { memory: null, reason: null, proof: null },
+  collage: createEmptyCollage(),
   nextPhotoNumber: 1,
   toastTimer: null
 };
@@ -27,6 +27,7 @@ let activeNestedDrag = null;
 const els = {
   stage: document.querySelector("#stage"),
   sceneBackground: document.querySelector("#sceneBackground"),
+  comicLayer: document.querySelector("#comicLayer"),
   objectLayer: document.querySelector("#objectLayer"),
   cameraFrame: document.querySelector("#cameraFrame"),
   sceneTabs: document.querySelector("#sceneTabs"),
@@ -34,8 +35,10 @@ const els = {
   shutterBtn: document.querySelector("#shutterBtn"),
   lastCapture: document.querySelector("#lastCapture"),
   photoList: document.querySelector("#photoList"),
+  collagePhotoList: document.querySelector("#collagePhotoList"),
   textPool: document.querySelector("#textPool"),
   photoCount: document.querySelector("#photoCount"),
+  collagePhotoCount: document.querySelector("#collagePhotoCount"),
   textCount: document.querySelector("#textCount"),
   modalBackdrop: document.querySelector("#modalBackdrop"),
   modalTitle: document.querySelector("#modalTitle"),
@@ -76,7 +79,7 @@ function bindEvents() {
   els.openCollageBtn.addEventListener("click", openCollage);
   els.closeCollageBtn.addEventListener("click", closeCollage);
   els.clearCollageBtn.addEventListener("click", () => {
-    state.collage = { memory: null, reason: null, proof: null };
+    state.collage = createEmptyCollage();
     renderCollage();
     setEnding("");
   });
@@ -207,6 +210,7 @@ function renderScene() {
   const scene = scenes[state.currentScene];
   els.sceneSubtitle.textContent = `${scene.subtitle}: ${scene.title}`;
   els.sceneBackground.className = `scene-background ${scene.backgroundClass}`;
+  renderComicBubbles(scene);
   els.objectLayer.innerHTML = "";
 
   const objects = state.objectsByScene[state.currentScene] || [];
@@ -221,12 +225,36 @@ function renderScene() {
   });
 }
 
+function renderComicBubbles(scene) {
+  els.comicLayer.innerHTML = "";
+  (scene.comicBubbles || []).forEach((bubble) => {
+    const node = document.createElement("div");
+    node.className = `comic-bubble ${bubble.align || "left"}`;
+    node.style.left = toPct(bubble.x, STAGE.width);
+    node.style.top = toPct(bubble.y, STAGE.height);
+    node.style.width = toPct(bubble.w, STAGE.width);
+    node.style.minHeight = toPct(bubble.h, STAGE.height);
+
+    const speaker = document.createElement("strong");
+    speaker.textContent = bubble.speaker;
+    const text = document.createElement("p");
+    text.textContent = bubble.text;
+    node.append(speaker, text);
+    els.comicLayer.append(node);
+  });
+}
+
 function createObjectNode(object) {
   const node = document.createElement("button");
   node.type = "button";
-  node.className = `scene-object ${object.sprite}${object.modal ? " modal-object" : ""}`;
+  node.className = `scene-object ${object.sprite}${object.image ? " image-object" : ""}${
+    object.modal ? " modal-object" : ""
+  }`;
   node.textContent = object.name;
   node.dataset.objectId = object.id;
+  if (object.image) {
+    node.style.backgroundImage = `url("${object.image}")`;
+  }
   return node;
 }
 
@@ -298,6 +326,7 @@ function renderFrame() {
 
 function renderInventory() {
   renderPhotos();
+  renderCollagePhotos();
   renderTexts();
 }
 
@@ -313,42 +342,70 @@ function renderPhotos() {
     .slice()
     .reverse()
     .forEach((photo) => {
-      const card = document.createElement("article");
-      card.className = "photo-card draggable-token";
-      card.draggable = true;
-      card.tabIndex = 0;
-      card.dataset.photoId = photo.id;
-      card.addEventListener("dragstart", (event) => {
-        if (event.target.closest("button")) {
-          event.preventDefault();
-          return;
-        }
-        event.dataTransfer.setData("application/x-photo", photo.id);
-        event.dataTransfer.effectAllowed = "copy";
-      });
-
-      const img = document.createElement("img");
-      img.alt = photo.title;
-      img.src = photo.thumbnail;
-
-      const text = document.createElement("div");
-      const title = document.createElement("div");
-      title.className = "photo-title";
-      title.textContent = photo.title;
-      const meta = document.createElement("div");
-      meta.className = "photo-meta";
-      meta.textContent =
-        photo.capturedNames.length > 0 ? photo.capturedNames.join(", ") : "пустой кадр";
-      const actions = document.createElement("div");
-      actions.className = "token-actions";
-      actions.append(
-        createTokenAction("В фото-слот", () => assignPhotoToCollage(photo.id))
-      );
-      text.append(title, meta, actions);
-
-      card.append(img, text);
-      els.photoList.append(card);
+      els.photoList.append(createPhotoCard(photo));
     });
+}
+
+function renderCollagePhotos() {
+  const collagePhotos = state.photos.filter((photo) => photo.isCollageCandidate);
+  els.collagePhotoCount.textContent = String(collagePhotos.length);
+  els.collagePhotoList.innerHTML = "";
+  if (collagePhotos.length === 0) {
+    els.collagePhotoList.append(emptyState("Подходящие фото появятся после сцен с Виолеттой."));
+    return;
+  }
+
+  collagePhotos
+    .slice()
+    .reverse()
+    .forEach((photo) => {
+      els.collagePhotoList.append(createPhotoCard(photo));
+    });
+}
+
+function createPhotoCard(photo) {
+  const card = document.createElement("article");
+  card.className = `photo-card draggable-token${photo.isCollageCandidate ? " collage-candidate" : ""}`;
+  card.draggable = true;
+  card.tabIndex = 0;
+  card.dataset.photoId = photo.id;
+  card.addEventListener("dragstart", (event) => {
+    if (event.target.closest("button")) {
+      event.preventDefault();
+      return;
+    }
+    event.dataTransfer.setData("application/x-photo", photo.id);
+    event.dataTransfer.effectAllowed = "copy";
+  });
+
+  const img = document.createElement("img");
+  img.alt = photo.title;
+  img.src = photo.thumbnail;
+
+  const text = document.createElement("div");
+  const title = document.createElement("div");
+  title.className = "photo-title";
+  if (photo.isCollageCandidate) {
+    const star = document.createElement("span");
+    star.className = "photo-star";
+    star.textContent = "★";
+    title.append(star, document.createTextNode(` ${photo.title}`));
+  } else {
+    title.textContent = photo.title;
+  }
+
+  const meta = document.createElement("div");
+  meta.className = "photo-meta";
+  meta.textContent =
+    photo.candidateLabel ||
+    (photo.capturedNames.length > 0 ? photo.capturedNames.join(", ") : "пустой кадр");
+  const actions = document.createElement("div");
+  actions.className = "token-actions";
+  actions.append(createTokenAction("В фото-слот", () => assignPhotoToCollage(photo.id)));
+  text.append(title, meta, actions);
+
+  card.append(img, text);
+  return card;
 }
 
 function renderTexts() {
@@ -377,16 +434,20 @@ function renderTexts() {
 
     const body = document.createElement("p");
     body.textContent = fragment.body;
-    const source = document.createElement("div");
-    source.className = "text-source";
-    source.textContent = fragment.source;
     const actions = document.createElement("div");
     actions.className = "token-actions";
     actions.append(
-      createTokenAction("В память", () => assignTextToCollage(textId, "memory")),
-      createTokenAction("В причину", () => assignTextToCollage(textId, "reason"))
+      createTokenAction("В скрытое", () => assignTextToCollage(textId, "secret")),
+      createTokenAction("В причину", () => assignTextToCollage(textId, "cause"))
     );
-    token.append(body, source, actions);
+    token.append(body);
+    if (fragment.source) {
+      const source = document.createElement("div");
+      source.className = "text-source";
+      source.textContent = fragment.source;
+      token.append(source);
+    }
+    token.append(actions);
     els.textPool.append(token);
   });
 }
@@ -443,7 +504,10 @@ function renderCollage() {
       title.textContent = fragment.title;
       const body = document.createElement("p");
       body.textContent = fragment.body;
-      wrapper.append(title, body);
+      wrapper.append(title);
+      if (fragment.body && fragment.body !== fragment.title) {
+        wrapper.append(body);
+      }
     } else {
       const photo = state.photos.find((item) => item.id === value);
       const img = document.createElement("img");
@@ -473,6 +537,7 @@ function takePhoto() {
   const sceneObjects = state.objectsByScene[state.currentScene] || [];
   const captured = sceneObjects.filter((object) => isObjectInFrame(object, state.frame));
   const scene = scenes[state.currentScene];
+  const collageObjects = captured.filter((object) => object.collageCandidate);
   const photo = {
     id: `photo_${state.nextPhotoNumber}`,
     title: `Фото ${state.nextPhotoNumber}`,
@@ -480,6 +545,8 @@ function takePhoto() {
     capturedIds: captured.map((object) => object.id),
     capturedNames: captured.map((object) => object.name),
     capturedObjects: captured.map((object) => ({ ...object })),
+    isCollageCandidate: collageObjects.length > 0,
+    candidateLabel: collageObjects.map((object) => object.collageLabel || object.name).join(", "),
     frame: { ...state.frame },
     thumbnail: makeThumbnail(scene, captured, state.frame)
   };
@@ -489,9 +556,9 @@ function takePhoto() {
 
   const newTexts = [];
   captured.forEach((object) => {
-    if (object.text && !state.discoveredTexts.has(object.text)) {
-      state.discoveredTexts.add(object.text);
-      newTexts.push(textFragments[object.text].title);
+    if (object.text) {
+      const title = discoverText(object.text);
+      if (title) newTexts.push(title);
     }
   });
 
@@ -510,11 +577,27 @@ function checkPhotoRules(photo) {
     if (!hasAll(photo.capturedIds, rule.requires)) continue;
 
     state.triggeredPhotoRules.add(rule.id);
-    state.unlockedScenes.add(rule.unlocks);
-    state.currentScene = rule.unlocks;
+    const newTexts = [];
+    (rule.grantTexts || []).forEach((textId) => {
+      const title = discoverText(textId);
+      if (title) newTexts.push(title);
+    });
+
+    const unlockedScenes = normalizeList(rule.unlocks);
+    unlockedScenes.forEach((sceneId) => state.unlockedScenes.add(sceneId));
+    if (rule.currentScene) {
+      state.currentScene = rule.currentScene;
+    } else if (unlockedScenes.length > 0) {
+      state.currentScene = unlockedScenes[0];
+    }
+
     render();
     setStatus(rule.message);
-    showToast(rule.message);
+    showToast(
+      newTexts.length > 0
+        ? `${rule.message} Открыты фрагменты: ${newTexts.join(", ")}.`
+        : rule.message
+    );
     return;
   }
 }
@@ -709,7 +792,7 @@ function closeCollage() {
 
 function resolveEnding() {
   const photo = state.photos.find((item) => item.id === state.collage.proof);
-  if (!state.collage.memory || !state.collage.reason || !photo) {
+  if (!state.collage.secret || !state.collage.cause || !photo) {
     setEnding(
       "История не собрана",
       "В коллаже должны быть два текстовых фрагмента и одно фото."
@@ -757,7 +840,7 @@ function resetPrototype() {
   state.photos = [];
   state.triggeredPhotoRules = new Set();
   state.frame = { x: 300, y: 214, w: 360, h: 210 };
-  state.collage = { memory: null, reason: null, proof: null };
+  state.collage = createEmptyCollage();
   state.nextPhotoNumber = 1;
   resetSceneObjects();
   setEnding("");
@@ -777,6 +860,10 @@ function isObjectInFrame(object, frame) {
 }
 
 function makeThumbnail(scene, objects, frame) {
+  if (objects.length === 1 && objects[0].image) {
+    return objects[0].image;
+  }
+
   const width = 320;
   const height = 214;
   const rects = objects
@@ -814,6 +901,21 @@ function emptyState(text) {
   node.className = "empty-state";
   node.textContent = text;
   return node;
+}
+
+function createEmptyCollage() {
+  return { secret: null, cause: null, proof: null };
+}
+
+function discoverText(textId) {
+  if (!textFragments[textId] || state.discoveredTexts.has(textId)) return null;
+  state.discoveredTexts.add(textId);
+  return textFragments[textId].title;
+}
+
+function normalizeList(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
 }
 
 function setStatus(message) {

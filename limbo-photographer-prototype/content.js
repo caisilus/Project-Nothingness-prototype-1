@@ -1,178 +1,217 @@
 window.LIMBO_CONTENT = {
   textFragments: {
-    text_wallet: {
-      title: "След в бумажнике",
-      source: "бумажник",
-      body: "я не выбросил старые вещи, потому что боялся забыть лицо"
+    text_infidelity: {
+      title: "измена",
+      body: "измена"
     },
-    text_letter: {
-      title: "Незаконченное письмо",
-      source: "письмо",
-      body: "я ушел до того, как успел попросить прощения"
+    text_relationship_crisis: {
+      title: "кризис в отношениях",
+      body: "кризис в отношениях"
     },
-    text_pendant: {
-      title: "Гравировка",
-      source: "медальон",
-      body: "обещание осталось целым, даже когда все остальное распалось"
+    text_gambling_addiction: {
+      title: "игровая зависимость",
+      body: "игровая зависимость"
     },
-    text_watch: {
-      title: "Сломанное время",
-      source: "часы",
-      body: "последняя минута повторялась, пока я не решался ее назвать"
-    },
-    text_ticket: {
-      title: "Билет",
-      source: "билет",
-      body: "я купил дорогу назад, но так и не сел в поезд"
-    },
-    text_family_photo: {
-      title: "Семейный снимок",
-      source: "фото из бумажника",
-      body: "их улыбки были не доказательством счастья, а просьбой вернуться"
-    },
-    text_card: {
-      title: "Старая карта",
-      source: "карточка",
-      body: "долг был маленьким, но стыд сделал его огромным"
-    },
-    text_receipt: {
-      title: "Чек из кафе",
-      source: "чек",
-      body: "мы сидели напротив друг друга и говорили о чем угодно, кроме правды"
-    },
-    text_chair: {
-      title: "Пустой стул",
-      source: "комната воспоминания",
-      body: "место осталось занятым, хотя человека уже не было"
+    text_depression: {
+      title: "депрессия",
+      body: "депрессия"
     }
   },
 
   scenes: {
     platform: {
       id: "platform",
-      title: "Зал ожидания",
+      title: "Комната героя",
       subtitle: "Основная сцена",
-      backgroundClass: "bg-platform",
-      photoBg: "#2f2a25",
+      backgroundClass: "bg-apartment",
+      photoBg: "#2d2924",
       objects: [
         {
           id: "wallet",
-          name: "Бумажник",
-          x: 116,
-          y: 394,
-          w: 118,
-          h: 76,
+          name: "Кошелек",
+          x: 112,
+          y: 382,
+          w: 122,
+          h: 78,
           sprite: "sprite-wallet",
           color: "#9d6b44",
-          modal: "wallet",
-          text: "text_wallet"
+          modal: "wallet"
         },
         {
-          id: "letter",
-          name: "Письмо",
-          x: 430,
-          y: 416,
-          w: 106,
-          h: 70,
-          sprite: "sprite-letter",
-          color: "#e7dcc8",
-          text: "text_letter"
+          id: "broken_piggy_bank",
+          name: "Разбитая копилка",
+          x: 398,
+          y: 420,
+          w: 136,
+          h: 88,
+          sprite: "sprite-piggy-bank",
+          color: "#d48a93"
         },
         {
-          id: "pendant",
-          name: "Медальон",
-          x: 720,
-          y: 346,
+          id: "casino_chip",
+          name: "Игорная фишка",
+          x: 662,
+          y: 414,
           w: 82,
-          h: 86,
-          sprite: "sprite-pendant",
-          color: "#d9a441",
-          text: "text_pendant"
+          h: 82,
+          sprite: "sprite-casino-chip",
+          color: "#5fc7bd"
         },
         {
-          id: "broken_watch",
-          name: "Часы",
-          x: 286,
-          y: 276,
-          w: 78,
-          h: 78,
-          sprite: "sprite-watch",
-          color: "#7db66c",
-          text: "text_watch"
-        },
-        {
-          id: "station_ticket",
-          name: "Билет",
-          x: 610,
-          y: 460,
-          w: 112,
-          h: 58,
-          sprite: "sprite-ticket",
-          color: "#cfa863",
-          text: "text_ticket"
+          id: "bed",
+          name: "Кровать",
+          x: 620,
+          y: 238,
+          w: 226,
+          h: 126,
+          sprite: "sprite-bed",
+          color: "#6c667c",
+          modal: "bed"
         }
       ]
     },
-    room: {
-      id: "room",
-      title: "Комната воспоминания",
-      subtitle: "Малая сцена",
-      backgroundClass: "bg-room",
-      photoBg: "#3b2d29",
+
+    car_dialogue: {
+      id: "car_dialogue",
+      title: "Диалог в машине",
+      subtitle: "Комикс-сцена",
+      backgroundClass: "bg-car-dialogue",
+      photoBg: "#263139",
+      comicBubbles: [
+        {
+          speaker: "Жена",
+          text: "Виолетта? Кто она?",
+          x: 74,
+          y: 52,
+          w: 302,
+          h: 86,
+          align: "left"
+        },
+        {
+          speaker: "Муж",
+          text: "Не сейчас. Я за рулем.",
+          x: 548,
+          y: 72,
+          w: 314,
+          h: 96,
+          align: "right"
+        },
+        {
+          speaker: "Жена",
+          text: "У нас кризис, а ты снова врешь.",
+          x: 96,
+          y: 176,
+          w: 330,
+          h: 92,
+          align: "left"
+        },
+        {
+          speaker: "Муж",
+          text: "Дома объясню. Пожалуйста.",
+          x: 574,
+          y: 210,
+          w: 282,
+          h: 78,
+          align: "right"
+        }
+      ],
       objects: [
         {
-          id: "empty_chair",
-          name: "Пустой стул",
-          x: 430,
-          y: 352,
-          w: 118,
-          h: 128,
-          sprite: "sprite-chair",
-          color: "#8b6651",
-          text: "text_chair"
+          id: "car_argument",
+          name: "Ссора в семье",
+          x: 334,
+          y: 318,
+          w: 292,
+          h: 142,
+          sprite: "sprite-car-argument",
+          image: "./assets/scene-car-argument.png",
+          color: "#b85f5c",
+          text: "text_relationship_crisis"
         }
       ]
     },
-    river: {
-      id: "river",
-      title: "Берег",
-      subtitle: "Малая сцена",
-      backgroundClass: "bg-river",
-      photoBg: "#1f3834",
-      objects: []
+
+    affair_scene: {
+      id: "affair_scene",
+      title: "Виолетта",
+      subtitle: "Сцена подозрения",
+      backgroundClass: "bg-affair",
+      photoBg: "#31243a",
+      objects: [
+        {
+          id: "violetta_flirting",
+          name: "Виолетта клеится",
+          x: 326,
+          y: 232,
+          w: 310,
+          h: 178,
+          sprite: "sprite-flirt",
+          image: "./assets/scene-violetta-flirting.png",
+          color: "#d87394",
+          collageCandidate: true,
+          collageLabel: "Виолетта клеится к мужу"
+        }
+      ]
+    },
+
+    casino_scene: {
+      id: "casino_scene",
+      title: "Казино",
+      subtitle: "Сцена зависимости",
+      backgroundClass: "bg-casino",
+      photoBg: "#1e332f",
+      objects: [
+        {
+          id: "casino_ignored_violetta",
+          name: "Игра важнее",
+          x: 320,
+          y: 232,
+          w: 320,
+          h: 178,
+          sprite: "sprite-casino-scene",
+          image: "./assets/scene-casino-ignored.png",
+          color: "#d9a441",
+          collageCandidate: true,
+          collageLabel: "Муж увлечен игрой"
+        }
+      ]
     }
   },
 
   containers: {
     wallet: {
-      title: "Бумажник",
+      title: "Кошелек",
       items: [
+        {
+          id: "violet_note",
+          name: "Виолетта\n+7 900 123-45-67",
+          w: 118,
+          h: 82,
+          sprite: "sprite-violet-note",
+          color: "#efe2ca"
+        },
         {
           id: "family_photo",
           name: "Семейное фото",
-          w: 104,
-          h: 74,
+          w: 108,
+          h: 78,
           sprite: "sprite-family-photo",
-          color: "#6c9189",
-          text: "text_family_photo"
-        },
+          color: "#6c9189"
+        }
+      ]
+    },
+
+    bed: {
+      title: "Кровать",
+      items: [
         {
-          id: "bank_card",
-          name: "Старая карта",
-          w: 102,
-          h: 62,
-          sprite: "sprite-card",
-          color: "#7db66c",
-          text: "text_card"
-        },
-        {
-          id: "cafe_receipt",
-          name: "Чек",
-          w: 78,
-          h: 110,
-          sprite: "sprite-receipt",
-          color: "#eee4d1",
-          text: "text_receipt"
+          id: "depression_book",
+          name: "Книга о депрессии",
+          w: 116,
+          h: 84,
+          sprite: "sprite-book",
+          color: "#7f6fb3",
+          text: "text_depression"
         }
       ]
     }
@@ -180,41 +219,54 @@ window.LIMBO_CONTENT = {
 
   photoRules: [
     {
-      id: "room-from-wallet-letter",
-      requires: ["wallet", "letter"],
-      unlocks: "room",
-      message: "Кадр с бумажником и письмом вытянул комнату воспоминания из тумана."
+      id: "car-dialogue-from-violetta-family",
+      requires: ["violet_note", "family_photo"],
+      unlocks: "car_dialogue",
+      message: "Записка Виолетты рядом с семейным фото открыла воспоминание о ссоре в машине."
     },
     {
-      id: "river-from-family-pendant",
-      requires: ["family_photo", "pendant"],
-      unlocks: "river",
-      message: "Семейное фото рядом с медальоном открыло берег."
+      id: "casino-from-violetta-chip",
+      requires: ["violet_note", "casino_chip"],
+      unlocks: "casino_scene",
+      message: "Записка Виолетты и фишка сложились в сцену казино."
+    },
+    {
+      id: "gambling-from-chip-piggy",
+      requires: ["casino_chip", "broken_piggy_bank"],
+      grantTexts: ["text_gambling_addiction"],
+      message: "Фишка рядом с разбитой копилкой раскрыла игровую зависимость."
+    },
+    {
+      id: "affair-from-violetta",
+      requires: ["violet_note"],
+      unlocks: "affair_scene",
+      grantTexts: ["text_infidelity"],
+      message: "Записка с номером Виолетты открыла версию про измену."
     }
   ],
 
   endingRules: [
     {
-      id: "reconciliation",
-      title: "Концовка: примирение",
+      id: "ending-affair",
+      title: "Концовка: измена",
       textSlots: {
-        memory: "text_letter",
-        reason: "text_family_photo"
+        secret: "text_infidelity",
+        cause: "text_relationship_crisis"
       },
-      photoContains: ["family_photo", "pendant"],
+      photoContains: ["violetta_flirting"],
       body:
-        "История складывается в признание: герой боялся не смерти, а невысказанного прощения. Душа уходит спокойно."
+        "Муж действительно скрывал от жены связь с Виолеттой. Записка с номером стала доказательством, семейное фото напомнило о браке, который уже трещал из-за кризиса в отношениях. Во время поездки жена предъявила обвинение прямо на трассе, ссора отвлекла внимание мужа с дороги, и машина улетела в кювет."
     },
     {
-      id: "return-ticket",
-      title: "Концовка: отложенный отъезд",
+      id: "ending-depression",
+      title: "Концовка: депрессия",
       textSlots: {
-        memory: "text_receipt",
-        reason: "text_ticket"
+        secret: "text_gambling_addiction",
+        cause: "text_depression"
       },
-      photoContains: ["wallet", "station_ticket"],
+      photoContains: ["casino_ignored_violetta"],
       body:
-        "Коллаж фиксирует бегство вместо разговора. Душа не исчезает, но впервые понимает, куда должна вернуться."
+        "Коллаж раскрывает другую правду: муж скрывал не любовницу, а игровую зависимость. Виолетта была менеджером казино, в которой он даже не видел человека, потому что был поглощен игрой. Разбитая копилка показывает, куда уходили деньги, а книга под матрасом объясняет причину глубже: зависимость выросла из депрессии, которую он стыдился назвать жене."
     }
   ]
 };

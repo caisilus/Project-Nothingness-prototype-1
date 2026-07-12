@@ -226,6 +226,7 @@ h1 {
 }
 
 .scene-background,
+.comic-layer,
 .object-layer,
 .camera-frame {
   position: absolute;
@@ -293,6 +294,141 @@ h1 {
   transform: rotate(-2deg);
 }
 
+.bg-apartment {
+  background:
+    linear-gradient(0deg, rgba(30, 27, 24, 0.98) 0%, rgba(55, 46, 39, 0.78) 42%, transparent 42%),
+    linear-gradient(90deg, rgba(95, 199, 189, 0.12), transparent 34%, rgba(140, 124, 201, 0.14)),
+    repeating-linear-gradient(90deg, rgba(232, 223, 207, 0.06) 0 2px, transparent 2px 84px),
+    linear-gradient(180deg, #2b2a30 0%, #37302b 58%, #221d18 100%);
+}
+
+.bg-apartment::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  top: 14%;
+  width: 22%;
+  height: 26%;
+  border: 2px solid rgba(232, 223, 207, 0.2);
+  background:
+    linear-gradient(135deg, transparent 0 48%, rgba(232, 223, 207, 0.18) 49% 51%, transparent 52%),
+    rgba(15, 18, 18, 0.32);
+}
+
+.bg-car-dialogue {
+  background:
+    linear-gradient(0deg, rgba(19, 21, 24, 0.92) 0%, rgba(19, 21, 24, 0.82) 30%, transparent 31%),
+    radial-gradient(circle at 50% 112%, rgba(232, 223, 207, 0.2) 0 18%, transparent 19%),
+    linear-gradient(115deg, transparent 0 18%, rgba(232, 223, 207, 0.2) 19% 20%, transparent 21% 50%, rgba(232, 223, 207, 0.16) 51% 52%, transparent 53%),
+    linear-gradient(180deg, #40515b 0%, #25313a 46%, #15181c 100%);
+}
+
+.bg-car-dialogue::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 10%;
+  height: 36%;
+  border-radius: 26px 26px 10px 10px;
+  border: 2px solid rgba(245, 239, 228, 0.22);
+  background:
+    linear-gradient(90deg, rgba(184, 95, 92, 0.26), transparent 48%, rgba(95, 199, 189, 0.22)),
+    rgba(16, 18, 20, 0.72);
+}
+
+.bg-affair {
+  background:
+    linear-gradient(0deg, rgba(28, 22, 31, 0.94) 0%, rgba(50, 38, 56, 0.74) 44%, transparent 44%),
+    radial-gradient(circle at 72% 20%, rgba(216, 115, 148, 0.26), transparent 22%),
+    linear-gradient(90deg, rgba(95, 199, 189, 0.16), transparent 42%, rgba(217, 164, 65, 0.12)),
+    #2d2438;
+}
+
+.bg-affair::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 20%;
+  height: 9%;
+  border: 1px solid rgba(245, 239, 228, 0.18);
+  background: rgba(245, 239, 228, 0.06);
+}
+
+.bg-casino {
+  background:
+    linear-gradient(0deg, rgba(12, 22, 19, 0.96) 0%, rgba(27, 58, 51, 0.78) 44%, transparent 44%),
+    radial-gradient(circle at 50% 18%, rgba(217, 164, 65, 0.26), transparent 24%),
+    repeating-linear-gradient(90deg, rgba(245, 239, 228, 0.08) 0 2px, transparent 2px 58px),
+    linear-gradient(180deg, #213a35 0%, #192d2a 58%, #111a18 100%);
+}
+
+.bg-casino::before {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 35%;
+  height: 28%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(217, 164, 65, 0.3) 0 12%, transparent 13%),
+    #31564e;
+  border: 2px solid rgba(217, 164, 65, 0.36);
+}
+
+.comic-layer {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.comic-bubble {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 2px solid #151311;
+  border-radius: 18px;
+  background: #f5efe4;
+  color: #171411;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+  line-height: 1.22;
+}
+
+.comic-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  width: 28px;
+  height: 22px;
+  background: #f5efe4;
+  border-right: 2px solid #151311;
+  border-bottom: 2px solid #151311;
+  transform: skewY(24deg) rotate(18deg);
+}
+
+.comic-bubble.left::after {
+  left: 32px;
+}
+
+.comic-bubble.right::after {
+  right: 32px;
+  transform: skewY(-24deg) rotate(-18deg);
+}
+
+.comic-bubble strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #7f4a2a;
+}
+
+.comic-bubble p {
+  font-size: 13px;
+  font-weight: 760;
+}
+
 .object-layer {
   z-index: 2;
 }
@@ -310,6 +446,7 @@ h1 {
   font-weight: 760;
   text-align: center;
   line-height: 1.05;
+  white-space: pre-line;
   padding: 6px;
   cursor: grab;
   overflow: hidden;
@@ -351,6 +488,18 @@ h1 {
   color: var(--paper);
   font-size: 10px;
   font-weight: 700;
+}
+
+.scene-object.image-object {
+  place-items: end center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--paper);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    inset 0 -54px 34px rgba(0, 0, 0, 0.58),
+    0 10px 24px rgba(0, 0, 0, 0.32);
 }
 
 .sprite-wallet {
@@ -398,6 +547,14 @@ h1 {
     linear-gradient(180deg, #6c9189, #2e504c);
 }
 
+.sprite-violet-note {
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, rgba(184, 95, 92, 0.22) 0 22%, transparent 22%),
+    repeating-linear-gradient(180deg, transparent 0 14px, rgba(36, 31, 26, 0.16) 14px 16px),
+    #efe2ca;
+}
+
 .sprite-card {
   border-radius: 6px;
   background:
@@ -405,10 +562,68 @@ h1 {
     linear-gradient(135deg, #406e67, #7db66c);
 }
 
+.sprite-piggy-bank {
+  border-radius: 48% 48% 44% 44%;
+  background:
+    linear-gradient(35deg, transparent 0 47%, rgba(36, 31, 26, 0.6) 48% 51%, transparent 52%),
+    radial-gradient(circle at 74% 34%, #171411 0 4%, transparent 5%),
+    radial-gradient(circle at 18% 52%, #f3a0aa 0 9%, transparent 10%),
+    linear-gradient(180deg, #e7a1aa, #bd6572);
+}
+
+.sprite-casino-chip {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f5efe4 0 20%, #5fc7bd 21% 39%, #171411 40% 45%, transparent 46%),
+    conic-gradient(#5fc7bd 0 12%, #f5efe4 12% 20%, #5fc7bd 20% 32%, #f5efe4 32% 40%, #5fc7bd 40% 52%, #f5efe4 52% 60%, #5fc7bd 60% 72%, #f5efe4 72% 80%, #5fc7bd 80%);
+}
+
+.sprite-bed {
+  border-radius: 10px 10px 4px 4px;
+  background:
+    linear-gradient(90deg, #ddd3c5 0 24%, transparent 24%),
+    linear-gradient(180deg, #8c7cc9 0 42%, #5b526e 42% 76%, #3f3546 76%);
+}
+
+.sprite-book {
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, rgba(245, 239, 228, 0.32) 0 12%, transparent 12%),
+    linear-gradient(180deg, #8c7cc9, #52477a);
+}
+
 .sprite-receipt {
   background:
     repeating-linear-gradient(180deg, rgba(36, 31, 26, 0.18) 0 2px, transparent 2px 13px),
     #eee4d1;
+}
+
+.sprite-car-argument {
+  border-radius: 18px 18px 8px 8px;
+  background:
+    radial-gradient(circle at 33% 40%, #e8dfcf 0 8%, transparent 9%),
+    radial-gradient(circle at 67% 40%, #e8dfcf 0 8%, transparent 9%),
+    linear-gradient(90deg, rgba(184, 95, 92, 0.74) 0 50%, rgba(95, 199, 189, 0.66) 50%),
+    #2d3136;
+}
+
+.sprite-flirt {
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 33% 34%, #e8dfcf 0 9%, transparent 10%),
+    radial-gradient(circle at 66% 34%, #f1d7c6 0 9%, transparent 10%),
+    linear-gradient(90deg, rgba(53, 47, 60, 0.9) 0 48%, rgba(216, 115, 148, 0.92) 49%),
+    #31243a;
+}
+
+.sprite-casino-scene {
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 34% 34%, #e8dfcf 0 9%, transparent 10%),
+    radial-gradient(circle at 68% 32%, #f1d7c6 0 8%, transparent 9%),
+    radial-gradient(circle at 43% 72%, #d9a441 0 10%, transparent 11%),
+    linear-gradient(90deg, rgba(28, 47, 43, 0.94) 0 54%, rgba(59, 72, 67, 0.88) 55%),
+    #1f3834;
 }
 
 .sprite-chair {
@@ -581,6 +796,7 @@ h1 {
 }
 
 .panel-block.collapsed .photo-list,
+.panel-block.collapsed .collage-photo-list,
 .panel-block.collapsed .text-pool {
   display: none;
 }
@@ -632,6 +848,11 @@ h1 {
   cursor: grab;
 }
 
+.photo-card.collage-candidate {
+  border-color: rgba(217, 164, 65, 0.68);
+  background: rgba(217, 164, 65, 0.1);
+}
+
 .photo-card:active,
 .text-token:active,
 .nested-item:active {
@@ -651,6 +872,11 @@ h1 {
   color: var(--paper);
   font-size: 13px;
   font-weight: 780;
+}
+
+.photo-star {
+  color: var(--amber);
+  font-weight: 900;
 }
 
 .photo-meta,
