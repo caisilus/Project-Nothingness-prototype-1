@@ -1051,6 +1051,15 @@ h1 {
   min-height: 156px;
 }
 
+.photo-slot .slot-content {
+  width: min(100%, 360px);
+  justify-self: center;
+}
+
+.photo-slot .slot-title {
+  text-align: center;
+}
+
 .collage-slot.filled {
   border-style: solid;
   border-color: rgba(95, 199, 189, 0.48);
